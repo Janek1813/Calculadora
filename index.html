@@ -15,7 +15,6 @@ body {
     margin: 0;
 }
 
-/* DARK MODE */
 body.dark {
     background: linear-gradient(135deg, #111, #333);
 }
@@ -77,7 +76,6 @@ select:hover, input:hover {
     box-shadow: 0 0 8px rgb(255, 255, 255);
 }
 
-/* BOTÓN */
 button {
     width: 100%;
     padding: 10px;
@@ -91,6 +89,7 @@ button {
 
 button:hover {
     background: #ffffff;
+    color: black;
 }
 
 .footer {
@@ -124,6 +123,7 @@ button:hover {
     </div>
 
     <button onclick="toggleModo()">Modo oscuro</button>
+    <button onclick="limpiar()">Limpiar</button>
 
     <div class="footer">Janek</div>
 </div>
@@ -155,7 +155,6 @@ cargarSelect("user");
 cargarSelect("group");
 cargarSelect("others");
 
-// SELECT → INPUT
 function actualizar() {
     let u = document.getElementById("user").value;
     let g = document.getElementById("group").value;
@@ -164,7 +163,6 @@ function actualizar() {
     document.getElementById("permInput").value = u + g + o;
 }
 
-// INPUT → SELECTS
 function desdeInput() {
     let valor = document.getElementById("permInput").value;
 
@@ -182,6 +180,14 @@ function desdeInput() {
     if (valor.length >= 3) {
         document.getElementById("others").value = valor[2];
     }
+}
+
+// NUEVA FUNCIÓN LIMPIAR
+function limpiar() {
+    document.getElementById("permInput").value = "";
+    document.getElementById("user").value = 0;
+    document.getElementById("group").value = 0;
+    document.getElementById("others").value = 0;
 }
 
 function toggleModo() {
